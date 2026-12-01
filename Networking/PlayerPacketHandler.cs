@@ -1,5 +1,7 @@
+using JoJoStands.Items.CraftingMaterials;
 using JoJoStands.Items.Dyes;
 using JoJoStands.NPCs;
+using JoJoStands.NPCs.Critters;
 using Microsoft.Xna.Framework;
 using System.IO;
 using Terraria;
@@ -21,6 +23,9 @@ namespace JoJoStands.Networking
         public const byte StandEffectInfo = 8;
         public const byte OtherPlayerDebuffInfo = 9;
         public const byte OtherPlayerExtraEffect = 10;
+        public const byte SinnerKill = 11;
+        public const byte SpawnGreenBaby = 12;
+        public const byte GreenBabyCaught = 13;
         //public const byte Sounds = 6;
 
         public PlayerPacketHandler(byte handlerType) : base(handlerType)
@@ -60,6 +65,15 @@ namespace JoJoStands.Networking
                     break;
                 case OtherPlayerExtraEffect:
                     ReceiveOtherPlayerExtraEffect(reader, fromWho);
+                    break;
+                case SinnerKill:
+                    ReceiveSinnerKill(reader, fromWho);
+                    break;
+                case SpawnGreenBaby:
+                    ReceiveSpawnGreenBaby(reader, fromWho);
+                    break;
+                case GreenBabyCaught:
+                    ReceiveGreenBabyCaught(reader, fromWho);
                     break;
             }
         }
@@ -418,6 +432,48 @@ namespace JoJoStands.Networking
 
             if (Main.netMode == NetmodeID.Server)
                 SendOtherPlayerExtraEffect(-1, fromWho, whoAmI, targetPlayerWhoAmI, effectType, int1, int2, float1, float2);
+        }
+
+        public void SendSinnerKill(int toWho, int fromWho)
+        {
+            ModPacket packet = CreatePacket(SinnerKill);
+            packet.Send(toWho, fromWho);
+        }
+
+        public void ReceiveSinnerKill(BinaryReader reader, int fromWho)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+                DiosBone.AddSinner(Main.LocalPlayer);
+        }
+
+        public void SendSpawnGreenBaby(int toWho, int fromWho, byte ownerWhoAmI)
+        {
+            ModPacket packet = CreatePacket(SpawnGreenBaby);
+            packet.Write(ownerWhoAmI);
+            packet.Send(toWho, fromWho);
+        }
+
+        public void ReceiveSpawnGreenBaby(BinaryReader reader, int fromWho)
+        {
+            byte ownerWhoAmI = reader.ReadByte();
+            if (Main.netMode == NetmodeID.Server)
+                GreenBabyNPC.SpawnFor(ownerWhoAmI);
+        }
+
+        public void SendGreenBabyCaught(int toWho, int fromWho, byte ownerWhoAmI)
+        {
+            ModPacket packet = CreatePacket(GreenBabyCaught);
+            packet.Write(ownerWhoAmI);
+            packet.Send(toWho, fromWho);
+        }
+
+        public void ReceiveGreenBabyCaught(BinaryReader reader, int fromWho)
+        {
+            byte ownerWhoAmI = reader.ReadByte();
+            if (Main.netMode == NetmodeID.Server)
+                SendGreenBabyCaught(ownerWhoAmI, fromWho, ownerWhoAmI);
+            else if (Main.netMode == NetmodeID.MultiplayerClient && ownerWhoAmI == Main.myPlayer)
+                DiosBone.UseUpFullBone(Main.LocalPlayer);
         }
     }
 }

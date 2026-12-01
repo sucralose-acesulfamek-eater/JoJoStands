@@ -176,6 +176,8 @@ namespace JoJoStands.NPCs
             {
                 if (npc.type == NPCID.WallofFlesh)
                     npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<StandEmblem>(), ModContent.ItemType<HamonEmblem>()));
+                if (npc.type == NPCID.Golem)
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<DiosBone>()));
                 if (npc.type == NPCID.Zombie || npc.type == NPCID.GoblinArcher || npc.type == NPCID.GoblinPeon || npc.type == NPCID.GoblinScout || npc.type == NPCID.GoblinSorcerer || npc.type == NPCID.GoblinSummoner || npc.type == NPCID.GoblinThief || npc.type == NPCID.GoblinTinkerer || npc.type == NPCID.GoblinWarrior || npc.townNPC)
                 {
                     npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Hand>(), 25));
@@ -776,6 +778,8 @@ namespace JoJoStands.NPCs
 
         public override void OnKill(NPC npc)
         {
+            DiosBone.OnNPCKilled(npc);
+
             if (taggedForDeathLoop > 0 && spawnedByDeathLoop == 0)
             {
                 Player player = Main.player[deathLoopOwner];

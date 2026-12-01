@@ -114,6 +114,16 @@ Mods: {
 				Description: The air has been plundered from your lungs...
 			}
 
+			CMoonGravityShiftCooldown: {
+				DisplayName: Ability Cooldown
+				Description: Gravity Shift is on cooldown
+			}
+
+			CMoonRepulsionCooldown: {
+				DisplayName: Ability Cooldown
+				Description: Repulsion is on cooldown
+			}
+
 			Dead: {
 				DisplayName: Mods.JoJoStands.BuffName.Dead
 				Description: Mods.JoJoStands.BuffDescription.Dead
@@ -127,6 +137,11 @@ Mods: {
 			Infected: {
 				DisplayName: Infected
 				Description: Some sort of otherworldly virus is spreading inside your body.
+			}
+
+			InsideOut: {
+				DisplayName: Inside Out!
+				Description: Your body has been turned inside out! You take 5% more damage
 			}
 
 			LifePunch: {
@@ -179,6 +194,11 @@ Mods: {
 				Description: Your stand disc has been stolen!
 			}
 
+			GreenGreenGrassOfHome: {
+				DisplayName: Green, Green Grass of Home
+				Description: You are growing smaller... The closer you get, the further away it seems.
+			}
+
 			Sunburn: {
 				DisplayName: Sunburn
 				Description: You're burning in the sunlight!
@@ -212,6 +232,16 @@ Mods: {
 			BitesTheDust: {
 				DisplayName: Bites The Dust
 				Description: The ultimate weapon against failure.
+			}
+
+			CMoonGravityShiftActive: {
+				DisplayName: Gravity Shift
+				Description: Gravity bends to your will
+			}
+
+			CMoonRepulsionActive: {
+				DisplayName: Repulsion
+				Description: Enemies and their projectiles are pushed away from you
 			}
 
 			DeathLoop: {
@@ -1322,6 +1352,34 @@ Mods: {
 					'''
 			}
 
+			CMoon: {
+				DisplayName: C-Moon
+				Tooltip:
+					'''
+					Land slow, heavy punches! Punching an enemy turns it inside out,
+					and punching it again after a short pause turns it back.
+					Right-click: Turn Gravity Shift on or off.
+					Everyone around you falls toward where your mouse was (up, down, left or right)
+					Special: Push everything around you away, including enemy projectiles (but not big beams)
+					Using it turns Gravity Shift off.
+					Second Special: Remote Mode
+					In Auto and Remote Mode, C-Moon barrages nearby enemies by itself.
+					In Remote Mode, hold left-click to move C-Moon. Its abilities come from C-Moon instead of you.
+					Used in Stand Slot
+					'''
+			}
+
+			CMoonClassic: {
+				DisplayName: C-Moon (Classic, for testing)
+				Tooltip:
+					'''
+					The old C-Moon moveset, for comparing:
+					barrage punches, and Gravity Shift lasts 6 seconds with a cooldown.
+					Can be swapped with C-Moon at any time, no crafting station needed.
+					Used in Stand Slot
+					'''
+			}
+
 			CenturyBoyT1: {
 				DisplayName: 20th Century Boy (Tier 1)
 				Tooltip:
@@ -1359,6 +1417,23 @@ Mods: {
 			DeterminedLifeforce: {
 				DisplayName: Determined Lifeforce
 				Tooltip: The soul of someone who's always determined
+			}
+
+			DiosBone: {
+				DisplayName: Dio's Bone
+				Tooltip:
+					'''
+					The remains of a man who sought Heaven.
+					It hungers for the souls of sinners... Slay enemies in the Dungeon after Plantera has fallen.
+					'''
+				SinnerCount: Sinners: {0} / {1}
+				BabyReleased: Dio's Bone has absorbed the souls of 36 sinners... Something has been born at the center of the world.
+				BabyReleasedTooltip: Its child waits at the center of the world. Only those it accepts can catch it...
+			}
+
+			GreenBaby: {
+				DisplayName: Green Baby
+				Tooltip: Born from the souls of 36 sinners. It seems drawn to a certain Stand...
 			}
 
 			Hand: {
@@ -3684,6 +3759,7 @@ Mods: {
 		}
 
 		NPCs: {
+			GreenBabyNPC.DisplayName: Green Baby
 			HighwayStar.DisplayName: Highway Star
 			MatureStrayCat.DisplayName: Mature Stray Cat
 			StrayCat.DisplayName: Stray Cat
@@ -3942,6 +4018,9 @@ Mods: {
 			WhitesnakeStandT1.DisplayName: Whitesnake Stand T1
 			WhitesnakeStandT2.DisplayName: Whitesnake Stand T2
 			WhitesnakeStandT3.DisplayName: Whitesnake Stand T3
+			CMoonStand.DisplayName: C-Moon Stand
+			CMoonClassicStand.DisplayName: C-Moon Classic Stand
+			CMoonGravityField.DisplayName: C-Moon Gravity Field
 			PlunderBubble.DisplayName: Plunder Bubble
 			PressurizedBlood.DisplayName: Pressurized Blood
 			RedBind.DisplayName: Red Bind
@@ -4334,6 +4413,7 @@ Mods: {
 			HamonBarOOB: You can only choose numbers between 0-3!
 			DioEvent: Dio's Minions have arrived!
 			TestStandNotWorthy: You are not worthy.
+			GreenBabyCantGetCloser: You can't seem to get any closer...
 			TimestopForceEnd: The user has left, and time has begun to move once more...
 			StandSlotNoStand: There is no Stand in the Stand Slot!
 			StandSlotFullMinions: There are no available minion slots!

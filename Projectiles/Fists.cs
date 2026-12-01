@@ -34,6 +34,7 @@ namespace JoJoStands.Projectiles
         public const byte SoftAndWet = 14;
         public const byte Echoes = 15;
         public const byte PurpleHaze = 16;
+        public const byte CMoon = 17;
 
         private bool onlyOnce = false;
         private bool playedSound = false;
@@ -379,6 +380,9 @@ namespace JoJoStands.Projectiles
                 }
             }
 
+            else if (standType == CMoon)
+                InsideOut.ToggleOnNPC(target);
+
             else if (standType == PurpleHaze)
             {
                 if (mPlayer.purpleHazeCapsules > 0)
@@ -496,6 +500,9 @@ namespace JoJoStands.Projectiles
                     SyncCall.SyncOtherPlayerExtraEffect(player.whoAmI, target.whoAmI, 2, maxDamage, soundIntensity, mPlayer.standDamageBoosts, 0f);
                 }
             }
+
+            else if (standType == CMoon)
+                InsideOut.ApplyToPlayer(player, target);
 
             else if (standType == PurpleHaze)
             {
